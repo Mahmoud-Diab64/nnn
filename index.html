@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى مريم 🤍</title>
+  <meta name="description" content="رسالة صغيرة من القلب إلى مريم" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- خلفية النجوم والبتلات المتحركة -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- طبقة الاحتفال (قلوب وشرر ذهبي) -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- هالات ضوء ناعمة في الخلفية -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- زر تشغيل/كتم الموسيقى الهادئة -->
+  <button
+    id="sound-toggle"
+    class="sound-toggle"
+    type="button"
+    aria-label="تشغيل أو إيقاف الموسيقى الهادئة"
+    title="موسيقى هادئة"
+  >
+    <span class="sound-waves" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="sound-label">موسيقى هادئة</span>
+  </button>
+
+  <!-- المرحلة الأولى: شاشة الظرف المختوم -->
+  <section id="intro-screen" class="intro-screen" aria-label="رسالة مغلقة إلى مريم">
+    <div class="intro-inner">
+      <p id="envelope-top-label" class="intro-eyebrow">رسالة خاصة جداً</p>
+      <h1 id="envelope-name" class="intro-calligraphy">مريم</h1>
+      <p id="envelope-subtitle" class="intro-subtitle">
+        من قلب لسه مستنيكِ ومش عارف يرتاح وإنتي زعلانة
+      </p>
+
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="اضغطي لفتح الرسالة">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="preview-heart">🤍</span>
+            <span class="preview-lines">
+              <i></i><i></i><i></i>
+            </span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <button id="wax-seal" class="wax-seal" type="button" aria-label="افتحي الختم">
+            <span class="seal-ring"></span>
+            <span class="seal-letter">م</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="tap-hint">
+        <span class="tap-dot"></span>
+        اضغطي على الختم عشان تفتحي الرسالة
+      </p>
+    </div>
+  </section>
+
+  <!-- المرحلة الثانية: محتوى الموقع الكامل -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+    <!-- الهيرو -->
+    <header class="hero-section">
+      <div class="hero-badge reveal-item">إلى أغلى إنسانة في حياتي</div>
+      <h1 id="hero-title" class="hero-title shimmer-text reveal-item">آسف يا مريم</h1>
+      <p id="hero-subtitle" class="hero-subtitle reveal-item"></p>
+
+      <div class="hero-divider reveal-item" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            fill="currentColor"
+          />
+        </svg>
+        <span></span>
+      </div>
+
+      <a href="#letter-section" class="scroll-cue reveal-item" aria-label="انزلي لقراءة الرسالة">
+        <span>اقرئي كلامي</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </header>
+
+    <!-- قسم الرسالة -->
+    <section id="letter-section" class="section letter-section">
+      <div class="container">
+        <article class="letter-paper reveal-item">
+          <div class="paper-corner top-right" aria-hidden="true"></div>
+          <div class="paper-corner top-left" aria-hidden="true"></div>
+          <div class="paper-corner bottom-right" aria-hidden="true"></div>
+          <div class="paper-corner bottom-left" aria-hidden="true"></div>
+
+          <div class="letter-header">
+            <span class="letter-tag">من قلبي لقلبك</span>
+            <h2 id="letter-greeting" class="letter-greeting">يا مريم،</h2>
+          </div>
+
+          <div id="letter-body" class="letter-body"></div>
+
+          <div class="letter-signature">
+            <svg class="signature-heart" viewBox="0 0 64 56" width="44" height="38" aria-hidden="true">
+              <path
+                class="heart-draw-path"
+                d="M32 50 C32 50 6 34 6 17 C6 8.5 13 3 21 3 C26.5 3 30.5 6.5 32 10.5 C33.5 6.5 37.5 3 43 3 C51 3 58 8.5 58 17 C58 34 32 50 32 50 Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p id="letter-sign-name" class="signature-name"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم الكروت التفاعلية -->
+    <section class="section cards-section" aria-labelledby="cards-heading">
+      <div class="container">
+        <div class="section-heading reveal-item">
+          <span class="section-kicker">اضغطي على كل كارت</span>
+          <h2 id="cards-heading" class="section-title">حاجات عمري ما هنساها فيكي</h2>
+          <p class="section-desc">كل كارت جواه كلمة صغيرة ليكي.. افتحيهم واحد واحد</p>
+          <div class="cards-progress">
+            <span id="cards-counter">فتحتي 0 من 6 رسائل</span>
+          </div>
+        </div>
+
+        <div id="cards-grid" class="cards-grid"></div>
+
+        <div id="all-cards-bonus" class="bonus-banner" aria-live="polite">
+          ✨ فتحتي كل الرسائل.. ولسه في قلبي كلام أكتر بكتير يتقالك وإنتي جنبي 🤍
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم القلب النابض التفاعلي -->
+    <section class="section heartbeat-section" aria-labelledby="heartbeat-heading">
+      <div class="container">
+        <div class="heartbeat-box reveal-item">
+          <span class="section-kicker">لحظة بيني وبينك</span>
+          <h2 id="heartbeat-heading" class="section-title">اضغطي على القلب ده</h2>
+          <p class="section-desc">كل نبضة جواها إحساس نفسي يوصلك دلوقتي</p>
+
+          <div class="heart-stage">
+            <button id="interactive-heart" class="interactive-heart" type="button" aria-label="اضغطي على القلب">
+              <span class="heart-ripple"></span>
+              <span class="heart-ripple delay"></span>
+              <svg viewBox="0 0 24 24" width="66" height="66" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff9ab3" />
+                    <stop offset="55%" stop-color="#e85d82" />
+                    <stop offset="100%" stop-color="#c4345d" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  fill="url(#heartGrad)"
+                />
+              </svg>
+            </button>
+            <div id="floating-hearts-layer" class="floating-hearts-layer" aria-hidden="true"></div>
+          </div>
+
+          <p id="heartbeat-thought" class="heartbeat-thought" aria-live="polite">
+            اضغطي على القلب وشوفي بيقولك إيه 🤍
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الوعود (Timeline متحرك مع السكرول) -->
+    <section class="section promises-section" aria-labelledby="promises-heading">
+      <div class="container">
+        <div class="section-heading reveal-item">
+          <span class="section-kicker">مش مجرد كلام</span>
+          <h2 id="promises-heading" class="section-title">وعدي ليكي يا مريم</h2>
+          <p class="section-desc">حاجات بوعدك ألتزم بيها عشان تفضلي دايمًا مبسوطة ومطمنة</p>
+        </div>
+
+        <div class="timeline" id="promises-timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-fill" id="timeline-fill"></div>
+          </div>
+          <div id="promises-list" class="promises-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الخاتمة وطلب الصلح -->
+    <section class="section finale-section" aria-labelledby="finale-heading">
+      <div class="container">
+        <div class="finale-card reveal-item">
+          <div class="finale-halo" aria-hidden="true"></div>
+          <span class="section-kicker">السؤال اللي مستني إجابته</span>
+          <h2 id="finale-heading" class="finale-title">ممكن نبدأ صفحة جديدة يا مريم؟</h2>
+          <p id="finale-response-text" class="finale-text">
+            قلبي مفتوحلك ومستني إشارة صغيرة منك.. حتى لو لسه زعلانة، وجودك أهم من أي حاجة.
+          </p>
+
+          <div class="finale-actions">
+            <button id="btn-forgive" class="btn btn-primary" type="button">
+              <span>مسامحاك 🤍</span>
+              <span class="btn-shine" aria-hidden="true"></span>
+            </button>
+            <button id="btn-upset" class="btn btn-secondary" type="button">
+              لسه زعلانة شوية 🙈
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>معمول مخصوص عشانك يا <span id="footer-name">مريم</span> 🤍</p>
+    </footer>
+  </main>
+
+  <!-- شاشة الاحتفال بعد الضغط على "مسامحاك" -->
+  <div id="forgiven-overlay" class="forgiven-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="forgiven-card">
+      <div class="forgiven-icon" aria-hidden="true">🤍✨</div>
+      <h2 id="forgiven-title" class="forgiven-title"></h2>
+      <p id="forgiven-message" class="forgiven-message"></p>
+
+      <div class="forgiven-actions">
+        <a id="whatsapp-btn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          ابعتيلي رسالة دلوقتي 💌
+        </a>
+        <button id="replay-celebration-btn" class="btn btn-secondary" type="button">
+          احتفل تاني ✨
+        </button>
+        <button id="close-forgiven-btn" class="btn btn-ghost" type="button">
+          ارجعي للرسالة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
